@@ -1,7 +1,7 @@
 /* 마카오 10주년 여행 보드 — 오프라인 지원 서비스 워커
    화면(문서)은 네트워크 우선, 나머지 자원은 stale-while-revalidate 로
    업데이트를 반영하면서도 비행기·지하철처럼 네트워크가 없을 때 열리도록 합니다. */
-const CACHE = 'macao-trip-board-v1';
+const CACHE = 'macao-trip-board-v2';
 const ASSETS = [
   './',
   './index.html',
