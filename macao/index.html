@@ -208,6 +208,14 @@
     flex-shrink: 0;
   }
 
+  @media (max-width: 430px) {
+    .install-inner { flex-wrap: wrap; }
+    .install-text { flex: 1 1 100%; order: 1; }
+    .install-btn { order: 2; flex: 1 1 auto; text-align: center; }
+    .install-close { order: 3; margin-left: 4px; }
+    .install-banner { padding: 10px 12px 12px; }
+  }
+
   /* 요약 & 필터 바 */
   .toolbar {
     position: sticky;
@@ -771,30 +779,35 @@
   .toast {
     position: fixed;
     left: 16px;
-    bottom: calc(20px + env(safe-area-inset-bottom));
+    right: 16px;
+    max-width: 560px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
     z-index: 40;
     background: var(--ink);
     color: var(--bg);
-    padding: 10px 14px;
+    padding: 11px 14px;
     border-radius: 12px;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.45;
     display: none;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     box-shadow: var(--shadow);
   }
   .toast.show { display: flex; }
+  .toast span { flex: 1; min-width: 0; }
   .toast button {
     appearance: none;
     border: none;
     background: var(--gold);
-    color: #FFF;
-    padding: 4px 9px;
+    color: #1F242D;
+    padding: 5px 9px;
     border-radius: 7px;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
+    flex-shrink: 0;
   }
 </style>
 </head>
@@ -804,7 +817,7 @@
 <div class="install-banner" id="installBanner">
   <div class="install-inner">
     <div class="install-text">
-      <b>📲 홈 화면에 앱 설치</b>
+      <b>이 보드를 홈 화면 앱으로</b>
       <span class="install-hint" id="installHint">한 번 설치하면 인터넷 없이도 열려요.</span>
     </div>
     <button class="install-btn" id="installBtn">📲 홈 화면에 앱 설치</button>
@@ -1206,14 +1219,14 @@
   // ---- 시간순 정렬 ------------------------------------------------
   // "09:30~11:30" → 09:30, "17:05" → 17:05, 말로 쓴 시간은 대표 시각으로
   const KEYWORDS = [
-    [/새벽/, 5 * 60],
+    [/새벽/, 5 * 60 + 30],
     [/아침|조식/, 7 * 60],
-    [/오전/, 9 * 60],
-    [/점심/, 12 * 60],
-    [/오후/, 13 * 60],
-    [/디저트|간식/, 15 * 60],
-    [/저녁/, 18 * 60],
-    [/밤|야경|야간/, 20 * 60]
+    [/오전/, 9 * 60 + 30],
+    [/점심/, 12 * 60 + 30],
+    [/오후/, 15 * 60],
+    [/디저트|간식/, 16 * 60 + 30],
+    [/저녁|석식/, 18 * 60 + 30],
+    [/밤|야경|야간/, 20 * 60 + 30]
   ];
 
   function timeKey(t) {
@@ -1253,7 +1266,12 @@
       saveItem(it);
     });
     const dayLabel = (DAYS.find(d => d.id === dayId) || {}).label || '';
-    showToast(`${dayLabel} 일정 ${timed.length}개를 시간순으로 정렬했어요.`, false);
+    const vague = dayItems.some(it => it.time && timeKey(it.time) !== null && !/\d\s*[:：]\s*\d/.test(it.time));
+    showToast(
+      `${dayLabel} 일정 ${dayItems.length}개를 시간순으로 정렬했어요` +
+      (vague ? ' · 오후·저녁처럼 글자로 적은 시간은 대표 시각(오전 9:30·점심 12:30·오후 15:00·저녁 18:30)으로 놓았어요' : '') + '.',
+      false
+    );
     render();
   }
 
