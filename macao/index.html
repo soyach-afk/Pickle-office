@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마카오 10주년 여행 보드</title>
+<meta name="description" content="2027년 3월 4~7일 마카오 10주년 가족 여행 3박 4일 일정 보드">
+
+<!-- PWA: 홈 화면 설치 · 테마 · 앱 아이콘 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E5B70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="마카오 여행">
+<meta name="application-name" content="마카오 여행">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --surface: #FFFFFF;
+    --surface-2: #F3ECE1;
+    --ink: #1F242D;
+    --ink-soft: #636B78;
+    --line: #E6DDD0;
+    --tile-blue: #1D4E89;
+    --tile-blue-soft: #E8F0FA;
+    --gold: #C68B2C;
+    --gold-soft: #FDF3E1;
+    --terra: #C95B42;
+    --terra-soft: #FCECE8;
+    --mint: #2D7D6F;
+    --mint-soft: #E6F4F1;
+    --plum: #6F4E8E;
+    --plum-soft: #F2ECF8;
+    --shadow: 0 2px 10px rgba(31, 36, 45, 0.06);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171D;
+      --surface: #1E232C;
+      --surface-2: #262C37;
+      --ink: #F2EFE9;
+      --ink-soft: #9CA5B4;
+      --line: #2F3745;
+      --tile-blue: #6BA4E8;
+      --tile-blue-soft: rgba(107, 164, 232, 0.16);
+      --gold: #E8B14F;
+      --gold-soft: rgba(232, 177, 79, 0.16);
+      --terra: #E87D64;
+      --terra-soft: rgba(232, 125, 100, 0.16);
+      --mint: #5AC2AE;
+      --mint-soft: rgba(90, 194, 174, 0.16);
+      --plum: #B794D8;
+      --plum-soft: rgba(183, 148, 216, 0.16);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  /* 상단 아줄레주 패턴 헤더 */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #163C6B 0%, #1D4E89 58%, #28669E 100%);
+    color: #FFFDF8;
+    padding: calc(18px + env(safe-area-inset-top)) 18px 18px;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 10px;
+    background-image: radial-gradient(circle at 10px 10px, var(--bg) 8px, transparent 8.5px);
+    background-size: 20px 10px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    opacity: 0.88;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-ghost {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* 홈 화면 설치 배너 */
+  .install-banner {
+    display: none;
+    position: relative;
+    z-index: 25;
+    background: linear-gradient(135deg, #1E5B70 0%, #17495A 100%);
+    color: #FAF8F5;
+    padding: 10px 14px calc(10px);
+    border-bottom: 1px solid rgba(212, 155, 53, 0.35);
+  }
+  .install-banner.show { display: block; }
+
+  .install-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .install-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.35;
+    opacity: 0.92;
+  }
+  .install-text b { font-weight: 800; }
+  .install-hint {
+    display: block;
+    font-size: 11.5px;
+    opacity: 0.78;
+    margin-top: 2px;
+  }
+
+  .install-btn {
+    appearance: none;
+    border: none;
+    background: var(--gold);
+    color: #21160A;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+
+  .install-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 16px;
+    line-height: 1;
+    padding: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* 요약 & 필터 바 */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+  }
+
+  .toolbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+
+  .day-tab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .day-tab.active {
+    background: var(--tile-blue);
+    border-color: var(--tile-blue);
+    color: #FFFFFF;
+  }
+
+  .day-tab .cnt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.14);
+  }
+  .day-tab.active .cnt {
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+  }
+
+  .cat-filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .cat-filters::-webkit-scrollbar { display: none; }
+
+  .cat-pill {
+    appearance: none;
+    border: none;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cat-pill.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* 메인 보드 */
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 900px) {
+    .board.wide-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  .day-col {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+
+  .day-title {
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .day-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .day-add-btn {
+    appearance: none;
+    border: 1px dashed var(--tile-blue);
+    background: transparent;
+    color: var(--tile-blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .day-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .day-sort-btn {
+    appearance: none;
+    border: 1px solid var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .day-sort-btn:active { transform: scale(0.97); }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 26px 12px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+  }
+
+  /* 일정 카드 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .card.done {
+    opacity: 0.58;
+  }
+
+  .card.done .card-title {
+    text-decoration: line-through;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .check-btn {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--line);
+    background: transparent;
+    color: #FFF;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .card.done .check-btn {
+    background: var(--mint);
+    border-color: var(--mint);
+  }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .badge-spot { background: var(--tile-blue-soft); color: var(--tile-blue); }
+  .badge-food { background: var(--terra-soft); color: var(--terra); }
+  .badge-stay { background: var(--gold-soft); color: var(--gold); }
+  .badge-show { background: var(--plum-soft); color: var(--plum); }
+
+  .time-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--tile-blue);
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .time-chip.empty {
+    border-style: dashed;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    word-break: keep-all;
+  }
+
+  .card-note {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 4px 0 0;
+    word-break: keep-all;
+  }
+
+  /* 카드 하단 컨트롤: 요일 이동 · 순서 · 삭제 */
+  .card-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .move-days {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .move-label {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-right: 2px;
+  }
+
+  .day-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .day-chip.current {
+    background: var(--tile-blue);
+    border-color: var(--tile-blue);
+    color: #FFFFFF;
+  }
+
+  .card-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    width: 28px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .icon-btn.del {
+    color: var(--terra);
+  }
+
+  /* 맛집 참고 배너 (7곳 모아보기) */
+  .food-guide {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .food-guide h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .food-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .food-chip {
+    font-size: 12px;
+    background: var(--terra-soft);
+    color: var(--terra);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* 플로팅 추가 버튼 */
+  .fab {
+    position: fixed;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 30;
+    appearance: none;
+    border: none;
+    background: var(--terra);
+    color: #FFFFFF;
+    padding: 13px 18px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(201, 91, 66, 0.36);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* 보관함(내보내기·가져오기) & 푸터 */
+  .backup {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .backup h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .backup p {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .backup-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-outline {
+    appearance: none;
+    flex: 1 1 140px;
+    border: 1px solid var(--tile-blue);
+    background: var(--tile-blue-soft);
+    color: var(--tile-blue);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-outline.gold {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .app-footer {
+    max-width: 1240px;
+    margin: 18px auto 0;
+    padding: 0 4px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .app-footer .app-footer-title {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .app-footer .dot { opacity: 0.45; margin: 0 5px; }
+
+  /* 모달 (일정 추가 / 수정) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 19, 26, 0.55);
+    z-index: 50;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; }
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal h3 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .field { margin-bottom: 11px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .btn-cancel {
+    flex: 1;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    padding: 11px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-save {
+    flex: 2;
+    appearance: none;
+    border: none;
+    background: var(--tile-blue);
+    color: #FFFFFF;
+    padding: 11px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* 실행 취소 토스트 */
+  .toast {
+    position: fixed;
+    left: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 40;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .toast.show { display: flex; }
+  .toast button {
+    appearance: none;
+    border: none;
+    background: var(--gold);
+    color: #FFF;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- 홈 화면 설치 배너 (Android Chrome beforeinstallprompt · 미지원 브라우저는 1줄 안내) -->
+<div class="install-banner" id="installBanner">
+  <div class="install-inner">
+    <div class="install-text">
+      <b>📲 홈 화면에 앱 설치</b>
+      <span class="install-hint" id="installHint">한 번 설치하면 인터넷 없이도 열려요.</span>
+    </div>
+    <button class="install-btn" id="installBtn">📲 홈 화면에 앱 설치</button>
+    <button class="install-close" id="installClose" aria-label="설치 배너 닫기">✕</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-badge">🇲🇴 2027.03.04(목) – 03.07(일) · 소피텔 마카오</div>
+      <h1>마카오 10주년 3박 4일 보드</h1>
+      <p class="hero-sub">성인 2 + 만 4세 아이 · 카드마다 요일 이동·순서 변경·삭제 가능</p>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="day-tabs" id="dayTabs"></div>
+    <div class="cat-filters" id="catFilters">
+      <button class="cat-pill active" data-cat="all">전체 보기</button>
+      <button class="cat-pill" data-cat="spot">🎡 관광·체험</button>
+      <button class="cat-pill" data-cat="food">🍽️ 맛집</button>
+      <button class="cat-pill" data-cat="show">✨ 야경·공연</button>
+      <button class="cat-pill" data-cat="stay">🏨 숙소·이동</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="board" id="board"></div>
+
+  <section class="food-guide">
+    <h2>📌 포함된 위시 맛집 7곳 (요일 이동 버튼으로 언제든 옮겨 보세요)</h2>
+    <div class="food-chips">
+      <span class="food-chip">Albergue 1601 (포르투갈식)</span>
+      <span class="food-chip">안토니오 레스토랑 (타이파)</span>
+      <span class="food-chip">소다빙실 (차찬텡)</span>
+      <span class="food-chip">조이라이더 (수제버거)</span>
+      <span class="food-chip">희성 (철판구이)</span>
+      <span class="food-chip">북방관 (베네시안 중식)</span>
+      <span class="food-chip">만테이가리아 (에그타르트)</span>
+    </div>
+  </section>
+
+  <section class="backup">
+    <h2>💾 일정 백업 · 옮기기</h2>
+    <p>내보낸 파일을 다른 기기에서 가져오면 같은 일정으로 맞춰져요. 가져오기는 지금 보드를 파일 내용으로 바꾸니, 먼저 내보내 두세요.</p>
+    <div class="backup-btns">
+      <button class="btn-outline" id="exportBtn">⬇️ JSON 내보내기</button>
+      <button class="btn-outline gold" id="importBtn">⬆️ JSON 가져오기</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <div class="app-footer-title">마카오 10주년 여행 보드</div>
+    2027.03.04 – 03.07 · 소피텔 마카오 3박 4일<span class="dot">·</span>성인 2 + 만 4세 아이<br>
+    바꾼 일정은 이 기기에 자동으로 저장돼요.
+  </footer>
+</main>
+
+<button class="fab" id="openAddBtn">＋ 일정 추가</button>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">새 일정 추가</h3>
+    <div class="field">
+      <label for="fTitle">일정 / 음식점 이름</label>
+      <input id="fTitle" type="text" placeholder="예: 로드 스토우 에그타르트">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="fDay">요일</label>
+        <select id="fDay">
+          <option value="thu">목요일 (3/4)</option>
+          <option value="fri">금요일 (3/5)</option>
+          <option value="sat">토요일 (3/6)</option>
+          <option value="sun">일요일 (3/7)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fCat">분류</label>
+        <select id="fCat">
+          <option value="spot">🎡 관광·체험</option>
+          <option value="food">🍽️ 맛집</option>
+          <option value="show">✨ 야경·공연</option>
+          <option value="stay">🏨 숙소·이동</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="fTimeStart">시작 시간 (선택)</label>
+        <input id="fTimeStart" type="time">
+      </div>
+      <div class="field">
+        <label for="fTimeEnd">종료 시간 (선택)</label>
+        <input id="fTimeEnd" type="time">
+      </div>
+    </div>
+    <div class="field">
+      <label for="fTime">또는 시간 메모 직접 입력 (예: 오전, 17:30~)</label>
+      <input id="fTime" type="text" placeholder="시간 선택 시 자동 입력되거나 직접 작성">
+    </div>
+    <div class="field">
+      <label for="fNote">메모 (위치·팁)</label>
+      <textarea id="fNote" rows="2" placeholder="예: 아이랑 같이 먹기 좋음, 예약 필요 여부 등"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelModalBtn">취소</button>
+      <button class="btn-save" id="saveModalBtn">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastMsg">일정을 삭제했어요.</span>
+  <button id="undoBtn">되돌리기</button>
+</div>
+
+<script>
+(function() {
+  const DAYS = [
+    { id: 'thu', label: '목요일', short: '목', date: '3/4 (1일차)' },
+    { id: 'fri', label: '금요일', short: '금', date: '3/5 (2일차)' },
+    { id: 'sat', label: '토요일', short: '토', date: '3/6 (3일차)' },
+    { id: 'sun', label: '일요일', short: '일', date: '3/7 (4일차)' }
+  ];
+
+  const CAT_INFO = {
+    spot: { label: '🎡 관광·체험', cls: 'badge-spot' },
+    food: { label: '🍽️ 맛집', cls: 'badge-food' },
+    show: { label: '✨ 야경·공연', cls: 'badge-show' },
+    stay: { label: '🏨 숙소·이동', cls: 'badge-stay' }
+  };
+
+  // 기존 일정 + 사용자 추가 일정 + 음식점 7곳 모두 포함
+  const DEFAULT_ITEMS = [
+    // 목요일 (3/4)
+    { id: 'm1', day: 'thu', order: 10, cat: 'stay', time: '17:05', title: '마카오 공항 도착 · 소피텔 체크인', note: '에어마카오 착륙 후 택시 20~25분 이동', done: false },
+    { id: 'm2', day: 'thu', order: 20, cat: 'stay', time: '오후', title: '소피텔 해피아워', note: '체크인 후 라운지/해피아워 휴식', done: false },
+    { id: 'm3', day: 'thu', order: 30, cat: 'food', time: '저녁', title: '소다빙실 (차찬텡)', note: '반도 쪽 홍콩·마카오식 현지 식사 후보', done: false },
+    { id: 'm4', day: 'thu', order: 40, cat: 'show', time: '야경', title: '세나도 광장 (야경) & 세인트 폴 성당', note: '물결 바닥 야경 산책 · 마트에서 물/간식 구매', done: false },
+    { id: 'm5', day: 'thu', order: 50, cat: 'food', time: '디저트', title: '만테이가리아 (에그타르트)', note: '갓 구운 포르투갈식 에그타르트 간식', done: false },
+
+    // 금요일 (3/5)
+    { id: 'm6', day: 'fri', order: 10, cat: 'spot', time: '오전~낮', title: '주하이 창롱 해양왕국', note: '중국 헝친 국경 통과 필요 · 종일/반나절 코스 (일정 무거우면 토/일과 조율 추천)', done: false },
+    { id: 'm7', day: 'fri', order: 20, cat: 'spot', time: '오후', title: '코타이 빌리지 (베네시안 · 에펠탑 · 더 런더너 무료공연)', note: '파리지앵 에펠탑 포토존, 런더너 근위병 교대식·다이아몬드 쇼', done: false },
+    { id: 'm8', day: 'fri', order: 30, cat: 'food', time: '점심/간식', title: '북방관 (베네시안) · 조이라이더 (수제버거)', note: '코타이 동선 맛집 · 북방관 중식 / 스튜디오시티 조이라이더 버거', done: false },
+    { id: 'm9', day: 'fri', order: 40, cat: 'spot', time: '오후', title: '팀랩 슈퍼네이처 & 스튜디오 시티 골든릴', note: '팀랩(11:00~19:00, 수 휴무) · 골든릴(목~일 14:00~20:00)', done: false },
+    { id: 'm10', day: 'fri', order: 50, cat: 'show', time: '17:30~', title: '윈 팰리스 분수쇼 & 무료 스카이캡', note: '매일 16시~ 무료 탑승 · 10주년 디너(솔레 에 마레/레이크뷰 등) 연계', done: false },
+
+    // 토요일 (3/6)
+    { id: 'm11', day: 'sat', order: 10, cat: 'spot', time: '09:30~11:30', title: '자이언트 판다 파빌리온 (콜로안 섹파이완 공원)', note: '5살 아이 취향 직격 · 아침 일찍 방문 추천', done: false },
+    { id: 'm12', day: 'sat', order: 20, cat: 'food', time: '점심', title: '안토니오 레스토랑 (타이파 빌리지)', note: '타이파 쿤하거리 정통 포르투갈식 미슐랭 추천 맛집', done: false },
+    { id: 'm13', day: 'sat', order: 30, cat: 'spot', time: '15:00~17:30', title: '마카오 과학관', note: '목요일 휴관이라 토요일 배치 · 아이 체험 전시 풍부', done: false },
+    { id: 'm14', day: 'sat', order: 40, cat: 'food', time: '저녁', title: '희성 (철판구이)', note: '저녁 식사 후보 · 예약 여부 사전 체크', done: false },
+    { id: 'm15', day: 'sat', order: 50, cat: 'show', time: '저녁', title: '야경 버스 투어', note: '마카오 반도~코타이 화려한 야경 2층 오픈탑 투어', done: false },
+
+    // 일요일 (3/7)
+    { id: 'm16', day: 'sun', order: 10, cat: 'stay', time: '09:30~10:30', title: '소피텔 체크아웃 & 짐 보관', note: '아코르 레이트 체크아웃(최대 14시) 가능 여부 확인', done: false },
+    { id: 'm17', day: 'sun', order: 20, cat: 'spot', time: '10:30~12:00', title: '성 라자루스 지구 산책', note: '유럽풍 파스텔 골목 산책 및 카페 타임', done: false },
+    { id: 'm18', day: 'sun', order: 30, cat: 'food', time: '점심', title: 'Albergue 1601 (포르투갈 레스토랑)', note: '성 라자루스 지구 바로 안쪽 노란 저택 포르투갈 맛집', done: false },
+    { id: 'm19', day: 'sun', order: 40, cat: 'spot', time: '13:30~15:00', title: '마카오 그랑프리 박물관', note: '일요일 10:00~18:00 운영 · 세나도 기념품 쇼핑 후 이동', done: false },
+    { id: 'm20', day: 'sun', order: 50, cat: 'stay', time: '15:20~18:10', title: '짐 픽업 → 공항 이동 · 18:10 귀국편', note: '인천국제공항 22:45 도착 (에어마카오 NX826)', done: false }
+  ];
+
+  const ITEM_PREFIX = 'macao_plan_item_';
+  let activeDay = sessionStorage.getItem('macao_active_day') || 'all';
+  let activeCat = 'all';
+  let lastDeleted = null;
+  let toastTimer = null;
+
+  let editingId = null;
+
+  function loadItems() {
+    const map = new Map();
+    DEFAULT_ITEMS.forEach(item => map.set(item.id, { ...item }));
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(ITEM_PREFIX)) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        const id = k.slice(ITEM_PREFIX.length);
+        if (val && val._deleted) {
+          map.delete(id);
+        } else if (val && val.id) {
+          map.set(val.id, val);
+        }
+      } catch (e) {}
+    }
+    return Array.from(map.values()).sort((a, b) => (a.order || 0) - (b.order || 0));
+  }
+
+  function saveItem(item) {
+    localStorage.setItem(ITEM_PREFIX + item.id, JSON.stringify(item));
+  }
+
+  function markDeleted(item) {
+    lastDeleted = { ...item };
+    localStorage.setItem(ITEM_PREFIX + item.id, JSON.stringify({ id: item.id, _deleted: true }));
+    showToast(`"${item.title}" 삭제됨`);
+  }
+
+  function undoDelete() {
+    if (!lastDeleted) return;
+    const item = lastDeleted;
+    lastDeleted = null;
+    saveItem(item);
+    document.getElementById('toast').classList.remove('show');
+    render();
+  }
+
+  function showToast(msg, undoable = true) {
+    const el = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('undoBtn').style.display = undoable ? '' : 'none';
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+  }
+
+  function render() {
+    const items = loadItems();
+    const dayTabsEl = document.getElementById('dayTabs');
+    const boardEl = document.getElementById('board');
+
+    // 탭 렌더
+    const totalCount = items.length;
+    let tabsHtml = `<button class="day-tab ${activeDay === 'all' ? 'active' : ''}" data-day="all">전체 4일 <span class="cnt">${totalCount}</span></button>`;
+    DAYS.forEach(d => {
+      const cnt = items.filter(it => it.day === d.id).length;
+      tabsHtml += `<button class="day-tab ${activeDay === d.id ? 'active' : ''}" data-day="${d.id}">${d.short} · ${d.date.split(' ')[0]} <span class="cnt">${cnt}</span></button>`;
+    });
+    dayTabsEl.innerHTML = tabsHtml;
+
+    dayTabsEl.querySelectorAll('.day-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDay = btn.dataset.day;
+        sessionStorage.setItem('macao_active_day', activeDay);
+        render();
+      });
+    });
+
+    // 보드 그리드 클래스 (전체일 때만 넓은 화면 4열)
+    boardEl.classList.toggle('wide-grid', activeDay === 'all');
+
+    const visibleDays = activeDay === 'all' ? DAYS : DAYS.filter(d => d.id === activeDay);
+    boardEl.innerHTML = visibleDays.map(d => {
+      const dayItems = items.filter(it => it.day === d.id && (activeCat === 'all' || it.cat === activeCat));
+      const cardsHtml = dayItems.length
+        ? dayItems.map((it, idx) => renderCard(it, idx, dayItems.length)).join('')
+        : `<div class="empty-state">이 요일에 해당하는 일정이 없어요.<br>+ 일정 추가로 채워 보세요!</div>`;
+
+      return `
+        <section class="day-col" data-day="${d.id}">
+          <div class="day-header">
+            <div>
+              <div class="day-title">${d.label} <span class="day-date">${d.date}</span></div>
+            </div>
+            <div class="day-actions">
+              <button class="day-sort-btn" data-sort-day="${d.id}" title="이 요일 일정을 시간순으로 정렬">🕒 시간순</button>
+              <button class="day-add-btn" data-add-day="${d.id}">+ 추가</button>
+            </div>
+          </div>
+          <div class="cards">${cardsHtml}</div>
+        </section>
+      `;
+    }).join('');
+
+    // 이벤트 연결
+    boardEl.querySelectorAll('.day-add-btn').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.dataset.addDay));
+    });
+
+    boardEl.querySelectorAll('.day-sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => sortDay(btn.dataset.sortDay));
+    });
+
+    boardEl.querySelectorAll('.check-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const item = loadItems().find(x => x.id === id);
+        if (!item) return;
+        item.done = !item.done;
+        saveItem(item);
+        render();
+      });
+    });
+
+    boardEl.querySelectorAll('.day-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const targetDay = btn.dataset.targetDay;
+        const all = loadItems();
+        const item = all.find(x => x.id === id);
+        if (!item || item.day === targetDay) return;
+        const maxOrder = all.filter(x => x.day === targetDay).reduce((m, x) => Math.max(m, x.order || 0), 0);
+        item.day = targetDay;
+        item.order = maxOrder + 10;
+        saveItem(item);
+        render();
+      });
+    });
+
+    boardEl.querySelectorAll('.move-up, .move-down').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const dir = btn.classList.contains('move-up') ? -1 : 1;
+        const all = loadItems();
+        const item = all.find(x => x.id === id);
+        if (!item) return;
+        const siblings = all.filter(x => x.day === item.day);
+        const idx = siblings.findIndex(x => x.id === id);
+        const swapIdx = idx + dir;
+        if (swapIdx < 0 || swapIdx >= siblings.length) return;
+        const other = siblings[swapIdx];
+        const tmpOrder = item.order;
+        item.order = other.order;
+        other.order = tmpOrder;
+        if (item.order === other.order) {
+          item.order += dir;
+        }
+        saveItem(item);
+        saveItem(other);
+        render();
+      });
+    });
+
+    boardEl.querySelectorAll('.del').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const all = loadItems();
+        const item = all.find(x => x.id === id);
+        if (!item) return;
+        markDeleted(item);
+        render();
+      });
+    });
+
+    boardEl.querySelectorAll('.edit-btn, .time-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const item = loadItems().find(x => x.id === id);
+        if (!item) return;
+        openModal(item.day, item, btn.classList.contains('time-chip'));
+      });
+    });
+  }
+
+  function renderCard(it, idx, total) {
+    const cat = CAT_INFO[it.cat] || CAT_INFO.spot;
+    const dayChips = DAYS.map(d =>
+      `<button class="day-chip ${it.day === d.id ? 'current' : ''}" data-id="${it.id}" data-target-day="${d.id}">${d.short}</button>`
+    ).join('');
+
+    const timeBtn = it.time
+      ? `<button class="time-chip" data-id="${it.id}" title="시간 수정">🕒 ${escapeHtml(it.time)}</button>`
+      : `<button class="time-chip empty" data-id="${it.id}" title="시간 추가">🕒 + 시간</button>`;
+
+    return `
+      <article class="card ${it.done ? 'done' : ''}">
+        <div class="card-top">
+          <button class="check-btn" data-id="${it.id}" aria-label="완료 체크">${it.done ? '✓' : ''}</button>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge ${cat.cls}">${cat.label}</span>
+              ${timeBtn}
+            </div>
+            <h4 class="card-title">${escapeHtml(it.title)}</h4>
+            ${it.note ? `<p class="card-note">${escapeHtml(it.note)}</p>` : ''}
+          </div>
+        </div>
+        <div class="card-controls">
+          <div class="move-days">
+            <span class="move-label">요일</span>
+            ${dayChips}
+          </div>
+          <div class="card-btns">
+            <button class="icon-btn edit-btn" data-id="${it.id}" title="수정">✎</button>
+            ${idx > 0 ? `<button class="icon-btn move-up" data-id="${it.id}" title="위로">↑</button>` : ''}
+            ${idx < total - 1 ? `<button class="icon-btn move-down" data-id="${it.id}" title="아래로">↓</button>` : ''}
+            <button class="icon-btn del" data-id="${it.id}" title="삭제">✕</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[m]);
+  }
+
+  // ---- 시간순 정렬 ------------------------------------------------
+  // "09:30~11:30" → 09:30, "17:05" → 17:05, 말로 쓴 시간은 대표 시각으로
+  const KEYWORDS = [
+    [/새벽/, 5 * 60],
+    [/아침|조식/, 7 * 60],
+    [/오전/, 9 * 60],
+    [/점심/, 12 * 60],
+    [/오후/, 13 * 60],
+    [/디저트|간식/, 15 * 60],
+    [/저녁/, 18 * 60],
+    [/밤|야경|야간/, 20 * 60]
+  ];
+
+  function timeKey(t) {
+    if (!t) return null;
+    const s = String(t).trim();
+    const m = s.match(/(\d{1,2})\s*[:：]\s*(\d{2})/);
+    if (m) {
+      const h = parseInt(m[1], 10);
+      const mi = parseInt(m[2], 10);
+      if (h >= 0 && h <= 23 && mi >= 0 && mi <= 59) return h * 60 + mi;
+    }
+    for (const [re, key] of KEYWORDS) {
+      if (re.test(s)) return key;
+    }
+    return null;
+  }
+
+  function sortDay(dayId) {
+    const all = loadItems();
+    const dayItems = all.filter(x => x.day === dayId);
+    if (dayItems.length < 2) {
+      showToast('정렬할 일정이 2개 이상이어야 해요.');
+      return;
+    }
+    const timed = [];
+    const untimed = [];
+    dayItems.forEach((it, i) => {
+      const k = timeKey(it.time);
+      if (k === null) untimed.push({ it, i });
+      else timed.push({ it, i, k });
+    });
+    timed.sort((a, b) => (a.k - b.k) || (a.i - b.i));
+    untimed.sort((a, b) => (a.i - b.i));
+    const ordered = timed.concat(untimed).map(x => x.it);
+    ordered.forEach((it, idx) => {
+      it.order = (idx + 1) * 10;
+      saveItem(it);
+    });
+    const dayLabel = (DAYS.find(d => d.id === dayId) || {}).label || '';
+    showToast(`${dayLabel} 일정 ${timed.length}개를 시간순으로 정렬했어요.`, false);
+    render();
+  }
+
+  // 카테고리 필터
+  document.getElementById('catFilters').querySelectorAll('.cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      render();
+    });
+  });
+
+  // 모달 열기/저장
+  const backdrop = document.getElementById('modalBackdrop');
+  const fTimeStart = document.getElementById('fTimeStart');
+  const fTimeEnd = document.getElementById('fTimeEnd');
+  const fTime = document.getElementById('fTime');
+
+  function syncTimeFromPickers() {
+    const s = fTimeStart.value;
+    const e = fTimeEnd.value;
+    if (s && e) fTime.value = `${s}~${e}`;
+    else if (s) fTime.value = s;
+    else if (e) fTime.value = `~${e}`;
+  }
+  fTimeStart.addEventListener('change', syncTimeFromPickers);
+  fTimeEnd.addEventListener('change', syncTimeFromPickers);
+
+  function openModal(defaultDay, editItem, focusTime) {
+    editingId = editItem ? editItem.id : null;
+    document.getElementById('modalTitle').textContent = editItem ? '일정 · 시간 수정' : '새 일정 추가';
+    document.getElementById('fTitle').value = editItem ? editItem.title : '';
+    document.getElementById('fNote').value = editItem ? (editItem.note || '') : '';
+    document.getElementById('fDay').value = editItem ? editItem.day : (defaultDay && defaultDay !== 'all' ? defaultDay : (activeDay !== 'all' ? activeDay : 'thu'));
+    document.getElementById('fCat').value = editItem ? editItem.cat : (activeCat !== 'all' ? activeCat : 'spot');
+
+    const t = editItem ? (editItem.time || '') : '';
+    fTime.value = t;
+    const m = t.match(/^(\d{2}:\d{2})(?:\s*~\s*(\d{2}:\d{2}))?$/);
+    fTimeStart.value = m ? m[1] : '';
+    fTimeEnd.value = (m && m[2]) ? m[2] : '';
+
+    backdrop.classList.add('open');
+    setTimeout(() => (focusTime ? fTimeStart : document.getElementById('fTitle')).focus(), 60);
+  }
+
+  document.getElementById('openAddBtn').addEventListener('click', () => openModal());
+  document.getElementById('cancelModalBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) backdrop.classList.remove('open');
+  });
+
+  document.getElementById('saveModalBtn').addEventListener('click', () => {
+    const title = document.getElementById('fTitle').value.trim();
+    if (!title) {
+      document.getElementById('fTitle').focus();
+      return;
+    }
+    const day = document.getElementById('fDay').value;
+    const cat = document.getElementById('fCat').value;
+    const time = fTime.value.trim();
+    const note = document.getElementById('fNote').value.trim();
+    const all = loadItems();
+
+    if (editingId) {
+      const existing = all.find(x => x.id === editingId);
+      if (existing) {
+        if (existing.day !== day) {
+          const maxOrder = all.filter(x => x.day === day).reduce((m, x) => Math.max(m, x.order || 0), 0);
+          existing.order = maxOrder + 10;
+        }
+        existing.day = day;
+        existing.cat = cat;
+        existing.time = time;
+        existing.title = title;
+        existing.note = note;
+        saveItem(existing);
+      }
+    } else {
+      const maxOrder = all.filter(x => x.day === day).reduce((m, x) => Math.max(m, x.order || 0), 0);
+      const newItem = {
+        id: 'u_' + Date.now(),
+        day,
+        order: maxOrder + 10,
+        cat,
+        time,
+        title,
+        note,
+        done: false
+      };
+      saveItem(newItem);
+    }
+    backdrop.classList.remove('open');
+    render();
+  });
+
+  document.getElementById('undoBtn').addEventListener('click', undoDelete);
+
+  // ---- JSON 내보내기 / 가져오기 ------------------------------------
+  function exportJson() {
+    const items = loadItems();
+    const data = {
+      app: 'macao-trip-board',
+      version: 1,
+      title: '마카오 10주년 여행 보드 (2027.03.04~07)',
+      exportedAt: new Date().toISOString(),
+      items
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    a.href = url;
+    a.download = 'macao-trip-' + stamp + '.json';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showToast(`일정 ${items.length}개를 파일로 내보냈어요.`, false);
+  }
+
+  const importFile = document.getElementById('importFile');
+
+  function normalizeImported(raw) {
+    const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.items) ? raw.items : null);
+    if (!list) return null;
+    const validDays = DAYS.map(d => d.id);
+    const validCats = Object.keys(CAT_INFO);
+    const seen = new Set();
+    const out = [];
+    list.forEach((it, i) => {
+      if (!it || typeof it.title !== 'string' || !it.title.trim()) return;
+      let id = typeof it.id === 'string' && it.id ? it.id : 'u_' + Date.now() + '_' + i;
+      while (seen.has(id)) id += '_' + i;
+      seen.add(id);
+      out.push({
+        id,
+        day: validDays.includes(it.day) ? it.day : 'thu',
+        order: Number.isFinite(it.order) ? it.order : (out.length + 1) * 10,
+        cat: validCats.includes(it.cat) ? it.cat : 'spot',
+        time: typeof it.time === 'string' ? it.time : '',
+        title: it.title.trim(),
+        note: typeof it.note === 'string' ? it.note : '',
+        done: !!it.done
+      });
+    });
+    return out.length ? out : null;
+  }
+
+  function importJson(text) {
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (e) {
+      showToast('파일을 읽지 못했어요. 내보낸 JSON 파일인지 확인해 주세요.', false);
+      return;
+    }
+    const items = normalizeImported(parsed);
+    if (!items) {
+      showToast('가져올 일정을 찾지 못했어요.', false);
+      return;
+    }
+    const ok = confirm(`일정 ${items.length}개를 가져올까요?\n지금 보드의 일정은 이 파일 내용으로 바뀝니다. (먼저 내보내 두면 되돌릴 수 있어요)`);
+    if (!ok) return;
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(ITEM_PREFIX)) keys.push(k);
+    }
+    keys.forEach(k => localStorage.removeItem(k));
+    items.forEach(saveItem);
+    lastDeleted = null;
+    render();
+    showToast(`일정 ${items.length}개를 가져왔어요.`, false);
+  }
+
+  document.getElementById('exportBtn').addEventListener('click', exportJson);
+  document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+  importFile.addEventListener('change', () => {
+    const f = importFile.files && importFile.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => importJson(String(reader.result || ''));
+    reader.onerror = () => showToast('파일을 읽지 못했어요.', false);
+    reader.readAsText(f);
+    importFile.value = '';
+  });
+
+  // ---- 홈 화면 설치 (PWA) -----------------------------------------
+  const banner = document.getElementById('installBanner');
+  const hintEl = document.getElementById('installHint');
+  const DISMISS_KEY = 'macao_install_dismissed';
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let deferredPrompt = null;
+
+  function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone === true;
+  }
+
+  function showBanner() {
+    if (isStandalone()) return;
+    if (localStorage.getItem(DISMISS_KEY) === '1') return;
+    banner.classList.add('show');
+  }
+
+  function hideBanner() {
+    banner.classList.remove('show');
+  }
+
+  function menuHintText() {
+    return isIOS
+      ? "Safari 하단 공유 버튼 → '홈 화면에 추가'를 눌러 주세요."
+      : "Chrome 우측 상단 ⋮ 메뉴 → '홈 화면에 추가'를 눌러 주세요.";
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    hintEl.textContent = '한 번 설치하면 인터넷 없이도 열려요.';
+    showBanner();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    hideBanner();
+    showToast('홈 화면에 설치했어요. 이제 앱처럼 열 수 있어요.', false);
+  });
+
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          hideBanner();
+          showToast('홈 화면에 설치하는 중이에요.', false);
+        } else {
+          hintEl.textContent = menuHintText();
+        }
+      } catch (err) {
+        hintEl.textContent = menuHintText();
+      }
+      return;
+    }
+    hintEl.textContent = menuHintText();
+    showBanner();
+  });
+
+  document.getElementById('installClose').addEventListener('click', () => {
+    localStorage.setItem(DISMISS_KEY, '1');
+    hideBanner();
+  });
+
+  // 설치 프롬프트를 지원하지 않는 브라우저(iOS 등)에서는 메뉴 안내 1줄로 대신
+  setTimeout(() => {
+    if (!deferredPrompt && !isStandalone() && localStorage.getItem(DISMISS_KEY) !== '1' && !banner.classList.contains('show')) {
+      hintEl.textContent = menuHintText();
+      showBanner();
+    }
+  }, 1600);
+
+  if (isStandalone()) {
+    document.documentElement.classList.add('standalone');
+  }
+
+  // ---- 서비스 워커 등록 (오프라인 실행) ----------------------------
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
