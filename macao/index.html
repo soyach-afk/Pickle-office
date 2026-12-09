@@ -809,6 +809,105 @@
     cursor: pointer;
     flex-shrink: 0;
   }
+
+  /* 실시간 동기화 · 작성자 · 링크 (헤더) */
+  .sync-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFDF8;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .sync-pill i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #F6C964;
+    box-shadow: 0 0 0 3px rgba(246, 201, 100, 0.22);
+    flex-shrink: 0;
+  }
+  .sync-pill.live i { background: #5FD3A6; box-shadow: 0 0 0 3px rgba(95, 211, 166, 0.25); }
+  .sync-pill.off i { background: #C9C2B4; box-shadow: none; }
+
+  .sync-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .who-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .who-toggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 253, 248, 0.78);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .who-toggle button[aria-pressed="true"] { background: #FFFDF8; color: #163C6B; }
+
+  .link-copy {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFDF8;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .link-copy:active { transform: scale(0.97); }
+
+  .sync-by {
+    font-size: 10.5px;
+    color: rgba(255, 253, 248, 0.7);
+    text-align: right;
+  }
+
+  .by-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 430px) {
+    .hero-top { flex-direction: column; align-items: stretch; gap: 10px; }
+    .sync-box { align-items: flex-start; width: 100%; }
+    .sync-by { text-align: left; }
+  }
 </style>
 </head>
 <body>
@@ -831,6 +930,17 @@
       <div class="hero-badge">🇲🇴 2027.03.04(목) – 03.07(일) · 소피텔 마카오</div>
       <h1>마카오 10주년 3박 4일 보드</h1>
       <p class="hero-sub">성인 2 + 만 4세 아이 · 카드마다 요일 이동·순서 변경·삭제 가능</p>
+    </div>
+    <div class="sync-box">
+      <span class="sync-pill" id="syncPill"><i aria-hidden="true"></i><span id="syncText">연결하는 중…</span></span>
+      <div class="sync-controls">
+        <div class="who-toggle" id="whoToggle" role="group" aria-label="누가 고치는지">
+          <button type="button" data-who="soyoung" aria-pressed="true">🏠 소영</button>
+          <button type="button" data-who="seokwoo" aria-pressed="false">🧑 석우</button>
+        </div>
+        <button type="button" class="link-copy" id="copyLinkBtn">🔗 링크 복사</button>
+      </div>
+      <div class="sync-by" id="syncBy">두 사람이 함께 고치는 보드</div>
     </div>
   </div>
 </header>
@@ -866,7 +976,7 @@
 
   <section class="backup">
     <h2>💾 일정 백업 · 옮기기</h2>
-    <p>내보낸 파일을 다른 기기에서 가져오면 같은 일정으로 맞춰져요. 가져오기는 지금 보드를 파일 내용으로 바꾸니, 먼저 내보내 두세요.</p>
+    <p>두 사람이 같은 보드를 실시간으로 함께 고쳐요. 내보낸 파일을 가져오면 보드가 파일 내용으로 바뀌고, 그 내용이 상대 화면에도 바로 반영돼요. 가져오기 전에 내보내 두면 되돌릴 수 있어요.</p>
     <div class="backup-btns">
       <button class="btn-outline" id="exportBtn">⬇️ JSON 내보내기</button>
       <button class="btn-outline gold" id="importBtn">⬆️ JSON 가져오기</button>
@@ -877,7 +987,7 @@
   <footer class="app-footer">
     <div class="app-footer-title">마카오 10주년 여행 보드</div>
     2027.03.04 – 03.07 · 소피텔 마카오 3박 4일<span class="dot">·</span>성인 2 + 만 4세 아이<br>
-    바꾼 일정은 이 기기에 자동으로 저장돼요.
+    바꾼 일정은 상대 화면에 바로 저장돼요 · 인터넷이 없으면 이 기기에 저장된 화면으로 열려요.
   </footer>
 </main>
 
@@ -989,6 +1099,34 @@
   ];
 
   const ITEM_PREFIX = 'macao_plan_item_';
+  const CACHE_KEY = 'macao_board_cache_v1';
+  const WHO_KEY = 'macao_who';
+  const PRESYNC_KEY = 'macao_presync_backup';
+  const DAY_IDS = DAYS.map(d => d.id);
+
+  /* ---- 실시간 동기화 설정 ----------------------------------------
+     Firebase Realtime Database 의 shared_notes 아래 한 칸을 두 사람이 함께 씁니다.
+     전화번호·예약코드·상세 주소 같은 개인정보는 저장하지 않습니다. */
+  const SYNC_PATH = 'shared_notes/macao_board_2027_03';
+  const FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyDuQGD7oRaPW-zPHiRY14KWN5N5LkFoK1U',
+    authDomain: 'pickle-office-chat.firebaseapp.com',
+    databaseURL: 'https://pickle-office-chat-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'pickle-office-chat',
+    storageBucket: 'pickle-office-chat.firebasestorage.app',
+    messagingSenderId: '879357885754',
+    appId: '1:879357885754:web:a88df7dd70a1136da96403'
+  };
+  const SDK_BASES = [
+    'https://www.gstatic.com/firebasejs/11.6.0/',
+    'https://www.gstatic.com/firebasejs/10.14.1/'
+  ];
+
+  const PEOPLE = {
+    soyoung: { name: '소영', emo: '🏠' },
+    seokwoo: { name: '석우', emo: '🧑' }
+  };
+
   let activeDay = sessionStorage.getItem('macao_active_day') || 'all';
   let activeCat = 'all';
   let lastDeleted = null;
@@ -996,33 +1134,143 @@
 
   let editingId = null;
 
-  function loadItems() {
-    const map = new Map();
-    DEFAULT_ITEMS.forEach(item => map.set(item.id, { ...item }));
+  /* 누가 고치는지 — 링크에 ?who=seokwoo 가 있으면 그 사람, 없으면 이 기기에 기억된 값 */
+  let who = 'soyoung';
+  try {
+    const qWho = new URLSearchParams(location.search).get('who');
+    const savedWho = localStorage.getItem(WHO_KEY);
+    if (PEOPLE[qWho]) who = qWho;
+    else if (PEOPLE[savedWho]) who = savedWho;
+  } catch (e) {}
 
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k || !k.startsWith(ITEM_PREFIX)) continue;
-      try {
-        const val = JSON.parse(localStorage.getItem(k));
-        const id = k.slice(ITEM_PREFIX.length);
-        if (val && val._deleted) {
-          map.delete(id);
-        } else if (val && val.id) {
-          map.set(val.id, val);
-        }
-      } catch (e) {}
-    }
-    return Array.from(map.values()).sort((a, b) => (a.order || 0) - (b.order || 0));
+  const sync = { db: null, ready: false, failed: false, sdkTried: 0, seeded: false, remote: false, meta: null };
+  const board = new Map();   // 지금 화면이 보여 주는 일정 (기본 + 이 기기 저장 + Firebase 최신)
+
+  /* 시작 보드: 이 기기의 최신 캐시 → 없으면 이전 버전 저장값 + 기본 일정 */
+  (function bootstrapBoard() {
+    const cached = cacheRead();
+    const source = cached || deviceBoard();
+    board.clear();
+    source.forEach((v, k) => board.set(k, v));
+  })();
+
+  function normalizeItem(it) {
+    const raw = it || {};
+    return {
+      id: String(raw.id || ''),
+      day: DAY_IDS.includes(raw.day) ? raw.day : 'thu',
+      order: Number.isFinite(Number(raw.order)) ? Number(raw.order) : 0,
+      cat: CAT_INFO[raw.cat] ? raw.cat : 'spot',
+      time: typeof raw.time === 'string' ? raw.time : '',
+      title: typeof raw.title === 'string' ? raw.title : '',
+      note: typeof raw.note === 'string' ? raw.note : '',
+      done: !!raw.done,
+      by: typeof raw.by === 'string' ? raw.by : '',
+      updated: Number.isFinite(Number(raw.updated)) ? Number(raw.updated) : 0
+    };
+  }
+
+  /* 이 기기에 이미 저장돼 있던 보드 (이전 버전 localStorage + 기본 일정) */
+  function deviceBoard() {
+    const map = new Map();
+    DEFAULT_ITEMS.forEach(item => map.set(item.id, normalizeItem({ ...item })));
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(ITEM_PREFIX)) continue;
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          const id = k.slice(ITEM_PREFIX.length);
+          if (val && val._deleted) map.delete(id);
+          else if (val && val.id) map.set(val.id, normalizeItem(val));
+        } catch (e) {}
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  function cacheWrite() {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        savedAt: Date.now(),
+        meta: sync.meta,
+        items: Array.from(board.values())
+      }));
+    } catch (e) {}
+  }
+
+  function cacheRead() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.items) || !obj.items.length) return null;
+      const map = new Map();
+      obj.items.forEach(it => {
+        if (!it || !it.id || !it.title) return;
+        const n = normalizeItem(it);
+        map.set(n.id, n);
+      });
+      if (!map.size) return null;
+      sync.meta = obj.meta || null;
+      return map;
+    } catch (e) { return null; }
+  }
+
+  function loadItems() {
+    return Array.from(board.values())
+      .map(it => ({ ...it }))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
   }
 
   function saveItem(item) {
-    localStorage.setItem(ITEM_PREFIX + item.id, JSON.stringify(item));
+    const next = normalizeItem({ ...item, by: who, updated: Date.now() });
+    board.set(next.id, next);
+    cacheWrite();
+    pushItem(next);
+    return next;
+  }
+
+  function pushItem(item) {
+    if (!sync.db || !sync.ready) { offlineNotice(); return; }
+    try {
+      sync.db.ref(SYNC_PATH + '/items/' + item.id).set(item);
+      touchMeta();
+    } catch (e) { offlineNotice(); }
+  }
+
+  function removeItemOnServer(id) {
+    if (!sync.db || !sync.ready) { offlineNotice(); return; }
+    try {
+      sync.db.ref(SYNC_PATH + '/items/' + id).remove();
+      touchMeta();
+    } catch (e) { offlineNotice(); }
+  }
+
+  function touchMeta() {
+    if (!sync.db || !sync.ready) return;
+    try {
+      sync.db.ref(SYNC_PATH + '/meta').update({
+        by: who,
+        byName: (PEOPLE[who] || {}).name || '',
+        updated: Date.now()
+      });
+    } catch (e) {}
+  }
+
+  let offlineNotified = 0;
+  function offlineNotice() {
+    const now = Date.now();
+    if (now - offlineNotified < 8000) return;
+    offlineNotified = now;
+    showToast('지금은 연결이 끊겨 이 기기에만 저장했어요. 연결되면 화면이 최신 보드로 맞춰져요.', false);
   }
 
   function markDeleted(item) {
     lastDeleted = { ...item };
-    localStorage.setItem(ITEM_PREFIX + item.id, JSON.stringify({ id: item.id, _deleted: true }));
+    board.delete(item.id);
+    cacheWrite();
+    removeItemOnServer(item.id);
     showToast(`"${item.title}" 삭제됨`);
   }
 
@@ -1042,6 +1290,216 @@
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+  }
+
+  /* ---- 실시간 동기화 (Firebase Realtime Database) ------------------ */
+  function setSyncStatus(text, cls) {
+    const pill = document.getElementById('syncPill');
+    const label = document.getElementById('syncText');
+    if (!pill) return;
+    pill.className = 'sync-pill' + (cls ? ' ' + cls : '');
+    if (label) label.textContent = text;
+  }
+
+  function fmtHHMM(ts) {
+    try {
+      return new Date(ts).toLocaleTimeString('ko-KR', {
+        hour12: false, hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Seoul'
+      });
+    } catch (e) { return ''; }
+  }
+
+  function renderSyncBy() {
+    const el = document.getElementById('syncBy');
+    if (!el) return;
+    const m = sync.meta;
+    if (m && m.updated) {
+      const nm = (PEOPLE[m.by] || {}).name || '상대';
+      el.textContent = `${nm} 님이 마지막으로 고침 · ${fmtHHMM(m.updated)}`;
+      return;
+    }
+    el.textContent = sync.ready ? '두 사람이 함께 고치는 보드' : '지금은 이 기기에서만 보고 있어요';
+  }
+
+  function renderWho() {
+    const box = document.getElementById('whoToggle');
+    if (!box) return;
+    box.querySelectorAll('[data-who]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.who === who));
+    });
+  }
+
+  async function copyBoardLink() {
+    const url = location.origin + location.pathname + '?who=seokwoo';
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+    }
+    showToast(ok
+      ? '석우 님이 열면 석우 님으로 표시되는 링크를 복사했어요. 메시지로 보내 주세요.'
+      : '링크를 길게 눌러 복사해 주세요: ' + url, false);
+  }
+
+  function initSyncBar() {
+    renderWho();
+    renderSyncBy();
+
+    const box = document.getElementById('whoToggle');
+    if (box) {
+      box.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-who]');
+        if (!btn) return;
+        const id = btn.dataset.who;
+        if (!PEOPLE[id] || id === who) return;
+        who = id;
+        try { localStorage.setItem(WHO_KEY, id); } catch (err) {}
+        renderWho();
+        render();
+        showToast(`이제 ${PEOPLE[id].name} 님의 수정으로 남겨요.`, false);
+      });
+    }
+
+    const copyBtn = document.getElementById('copyLinkBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copyBoardLink);
+
+    const idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 800); };
+    idle(function () { bootSync(); });
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('load failed: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  function bootSync() {
+    setSyncStatus('연결하는 중…', 'warn');
+    const base = SDK_BASES[Math.min(sync.sdkTried, SDK_BASES.length - 1)];
+    loadScript(base + 'firebase-app-compat.js')
+      .then(() => loadScript(base + 'firebase-database-compat.js'))
+      .then(connectSync)
+      .catch(() => {
+        sync.sdkTried++;
+        if (sync.sdkTried < SDK_BASES.length) { bootSync(); return; }
+        sync.failed = true;
+        setSyncStatus('오프라인 · 이 기기 저장', 'off');
+        renderSyncBy();
+      });
+  }
+
+  function connectSync() {
+    try {
+      if (!window.firebase || !window.firebase.initializeApp) throw new Error('no sdk');
+      let app;
+      try { app = window.firebase.app('macaoBoard'); }
+      catch (e) { app = window.firebase.initializeApp(FIREBASE_CONFIG, 'macaoBoard'); }
+      sync.db = window.firebase.database(app);
+    } catch (e) {
+      sync.failed = true;
+      setSyncStatus('연결 실패 · 이 기기 저장', 'off');
+      renderSyncBy();
+      return;
+    }
+
+    sync.db.ref('.info/connected').on('value', (snap) => {
+      const on = snap.val() === true;
+      sync.ready = on;
+      if (on) {
+        setSyncStatus('실시간 동기화', 'live');
+        ensureSeed();
+      } else {
+        setSyncStatus('연결 다시 시도 중…', 'warn');
+      }
+      renderSyncBy();
+    });
+
+    sync.db.ref(SYNC_PATH + '/items').on('value', (snap) => {
+      const val = snap.val();
+      if (!val || !Object.keys(val).length) return;   // 시드 전에는 이 기기 보드를 그대로 보여 준다
+      const incoming = new Map();
+      Object.keys(val).forEach(k => {
+        const raw = val[k];
+        if (!raw || typeof raw !== 'object') return;
+        const it = normalizeItem({ ...raw, id: raw.id || k });
+        if (!it.id || !it.title) return;
+        incoming.set(it.id, it);
+      });
+      if (!incoming.size) return;
+      backupDeviceBoardOnce();
+      board.clear();
+      incoming.forEach((v, k) => board.set(k, v));
+      sync.remote = true;
+      cacheWrite();
+      dropLegacyKeys();
+      render();
+      renderSyncBy();
+    }, () => { setSyncStatus('읽기 권한 없음 · 이 기기 저장', 'off'); });
+
+    sync.db.ref(SYNC_PATH + '/meta').on('value', (snap) => {
+      sync.meta = snap.val() || null;
+      cacheWrite();
+      renderSyncBy();
+    }, () => {});
+  }
+
+  /* Firebase 가 비어 있으면 이 기기 보드로 시작, 이미 있으면 그대로 둔다 */
+  function ensureSeed() {
+    if (sync.seeded || !sync.db) return;
+    sync.seeded = true;
+    const seed = {};
+    board.forEach(it => { seed[it.id] = it; });
+    if (!Object.keys(seed).length) return;
+    try {
+      sync.db.ref(SYNC_PATH + '/items').transaction((cur) => {
+        if (cur === null || cur === undefined) return seed;
+        return undefined;
+      }).then((res) => {
+        if (res && res.committed) {
+          touchMeta();
+          showToast('두 사람이 함께 고치는 보드로 연결했어요.', false);
+        }
+      }).catch(() => {
+        setSyncStatus('동기화 권한을 확인해 주세요 · 이 기기 저장', 'off');
+      });
+    } catch (e) {}
+  }
+
+  /* 처음 Firebase 보드를 받아들이기 전, 이 기기에 있던 보드를 조용히 백업 */
+  function backupDeviceBoardOnce() {
+    try {
+      if (localStorage.getItem(PRESYNC_KEY)) return;
+      if (!board.size) return;
+      localStorage.setItem(PRESYNC_KEY, JSON.stringify({
+        savedAt: Date.now(),
+        items: Array.from(board.values())
+      }));
+    } catch (e) {}
+  }
+
+  function dropLegacyKeys() {
+    try {
+      const kill = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(ITEM_PREFIX)) kill.push(k);
+      }
+      kill.forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
   }
 
   function render() {
@@ -1182,6 +1640,10 @@
       ? `<button class="time-chip" data-id="${it.id}" title="시간 수정">🕒 ${escapeHtml(it.time)}</button>`
       : `<button class="time-chip empty" data-id="${it.id}" title="시간 추가">🕒 + 시간</button>`;
 
+    const byTag = (it.by && it.by !== who && PEOPLE[it.by])
+      ? `<span class="by-tag">${PEOPLE[it.by].name} 수정</span>`
+      : '';
+
     return `
       <article class="card ${it.done ? 'done' : ''}">
         <div class="card-top">
@@ -1190,6 +1652,7 @@
             <div class="card-meta">
               <span class="badge ${cat.cls}">${cat.label}</span>
               ${timeBtn}
+              ${byTag}
             </div>
             <h4 class="card-title">${escapeHtml(it.title)}</h4>
             ${it.note ? `<p class="card-note">${escapeHtml(it.note)}</p>` : ''}
@@ -1440,13 +1903,11 @@
     }
     const ok = confirm(`일정 ${items.length}개를 가져올까요?\n지금 보드의 일정은 이 파일 내용으로 바뀝니다. (먼저 내보내 두면 되돌릴 수 있어요)`);
     if (!ok) return;
-    const keys = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith(ITEM_PREFIX)) keys.push(k);
-    }
-    keys.forEach(k => localStorage.removeItem(k));
+    const before = Array.from(board.keys());
+    board.clear();
     items.forEach(saveItem);
+    before.forEach(id => { if (!board.has(id)) removeItemOnServer(id); });
+    touchMeta();
     lastDeleted = null;
     render();
     showToast(`일정 ${items.length}개를 가져왔어요.`, false);
@@ -1552,6 +2013,7 @@
   }
 
   render();
+  initSyncBar();
 })();
 </script>
 </body>
