@@ -1069,33 +1069,36 @@
   // 기존 일정 + 사용자 추가 일정 + 음식점 7곳 모두 포함
   const DEFAULT_ITEMS = [
     // 목요일 (3/4)
-    { id: 'm1', day: 'thu', order: 10, cat: 'stay', time: '17:05', title: '마카오 공항 도착 · 소피텔 체크인', note: '에어마카오 착륙 후 택시 20~25분 이동', done: false },
-    { id: 'm2', day: 'thu', order: 20, cat: 'stay', time: '오후', title: '소피텔 해피아워', note: '체크인 후 라운지/해피아워 휴식', done: false },
-    { id: 'm3', day: 'thu', order: 30, cat: 'food', time: '저녁', title: '소다빙실 (차찬텡)', note: '반도 쪽 홍콩·마카오식 현지 식사 후보', done: false },
-    { id: 'm4', day: 'thu', order: 40, cat: 'show', time: '야경', title: '세나도 광장 (야경) & 세인트 폴 성당', note: '물결 바닥 야경 산책 · 마트에서 물/간식 구매', done: false },
-    { id: 'm5', day: 'thu', order: 50, cat: 'food', time: '디저트', title: '만테이가리아 (에그타르트)', note: '갓 구운 포르투갈식 에그타르트 간식', done: false },
+    { id: 'm1', day: 'thu', order: 10, cat: 'stay', time: '18:30', title: '마카오 공항 도착 · 소피텔 체크인', note: '에어마카오 착륙 후 택시 20~25분 이동', done: false },
+    { id: 'm2', day: 'thu', order: 20, cat: 'stay', time: '18:30~19:30', title: '소피텔 해피아워', note: '체크인 후 라운지/해피아워 휴식', done: false },
+    { id: 'm5', day: 'thu', order: 30, cat: 'food', time: '~20:00', title: '만테이가리아 (에그타르트)', note: '갓 구운 포르투갈식 에그타르트 간식', done: false },
+    { id: 'm4', day: 'thu', order: 50, cat: 'show', time: '야경', title: '세나도 광장 (야경) & 세인트 폴 성당', note: '물결 바닥 야경 산책 · 마트에서 물/간식 구매', done: false },
+    { id: 'u_1797250420222', day: 'thu', order: 60, cat: 'spot', time: '20:30', title: '육포거리', note: '', done: false },
+    { id: 'u_1797250480109', day: 'thu', order: 70, cat: 'show', time: '21:30~', title: '윈 마카오 \'번영의 나무\' 황금나무 쇼', note: '반도 윈 마카오 2기 로툰다 · 저녁 19:00~22:00 매 30분 무료(마지막 22:00, 약 7분) · 코타이 \'윈 팰리스\' 아님 · 5분 전 도착', done: false },
+    { id: 'm21', day: 'thu', order: 80, cat: 'food', time: '22:00~', title: '비다 리카 바 (만다린 오리엔탈 2층)', note: '윈 마카오에서 도보 4~5분(원 센트럴 연결) · 와인·위스키·칵테일 + 화덕피자·파스타·티라미수 · 일~목 18:00~24:00(금·토 01:00) · 마카오 타워 호수 야경 · 예약·아이 동반 문의 +853 8805 8928', done: false },
 
     // 금요일 (3/5)
     { id: 'm6', day: 'fri', order: 10, cat: 'spot', time: '오전~낮', title: '주하이 창롱 해양왕국', note: '중국 헝친 국경 통과 필요 · 종일/반나절 코스 (일정 무거우면 토/일과 조율 추천)', done: false },
-    { id: 'u_1796764333245', day: 'fri', order: 20, cat: 'food', time: '14:30~15:00', title: '소피텔 애프터눈티', note: '', done: false },
-    { id: 'm7', day: 'fri', order: 30, cat: 'spot', time: '오후', title: '코타이 빌리지 (베네시안 · 에펠탑 · 더 런더너 무료공연)', note: '파리지앵 에펠탑 포토존, 런더너 근위병 교대식·다이아몬드 쇼', done: false },
-    { id: 'm8', day: 'fri', order: 40, cat: 'food', time: '점심/간식', title: '북방관 (베네시안) · 조이라이더 (수제버거)', note: '코타이 동선 맛집 · 북방관 중식 / 스튜디오시티 조이라이더 버거', done: false },
-    { id: 'm9', day: 'fri', order: 50, cat: 'spot', time: '오후', title: '팀랩 슈퍼네이처 & 스튜디오 시티 골든릴', note: '팀랩(11:00~19:00, 수 휴무) · 골든릴(목~일 14:00~20:00)', done: false },
-    { id: 'm10', day: 'fri', order: 60, cat: 'show', time: '17:30~', title: '윈 팰리스 분수쇼 & 무료 스카이캡', note: '매일 16시~ 무료 탑승 · 10주년 디너(솔레 에 마레/레이크뷰 등) 연계', done: false },
+    { id: 'u_1796764333245', day: 'fri', order: 19, cat: 'food', time: '14:30~15:00', title: '소피텔 애프터눈티', note: '', done: false },
+    { id: 'm7', day: 'fri', order: 20, cat: 'spot', time: '오후', title: '코타이 빌리지 (베네시안 · 에펠탑 · 더 런더너 무료공연)', note: '파리지앵 에펠탑 포토존, 런더너 근위병 교대식·다이아몬드 쇼', done: false },
+    { id: 'm8', day: 'fri', order: 30, cat: 'food', time: '점심/간식', title: '북방관 (베네시안) · 조이라이더 (수제버거)', note: '코타이 동선 맛집 · 북방관 중식 / 스튜디오시티 조이라이더 버거', done: false },
+    { id: 'm9', day: 'fri', order: 40, cat: 'spot', time: '오후', title: '팀랩 슈퍼네이처 & 스튜디오 시티 골든릴', note: '팀랩(11:00~19:00, 수 휴무) · 골든릴(목~일 14:00~20:00)', done: false },
+    { id: 'm10', day: 'fri', order: 50, cat: 'show', time: '17:30~', title: '윈 팰리스 분수쇼 & 무료 스카이캡', note: '매일 16시~ 무료 탑승 · 10주년 디너(솔레 에 마레/레이크뷰 등) 연계', done: false },
+    { id: 'm3', day: 'fri', order: 60, cat: 'food', time: '저녁', title: '소다빙실 (차찬텡)', note: '반도 쪽 홍콩·마카오식 현지 식사 후보', done: false },
+    { id: 'm15', day: 'fri', order: 70, cat: 'show', time: '저녁', title: '야경 버스 투어', note: '마카오 반도~코타이 화려한 야경 2층 오픈탑 투어', done: false },
 
     // 토요일 (3/6)
     { id: 'm11', day: 'sat', order: 10, cat: 'spot', time: '09:30~11:30', title: '자이언트 판다 파빌리온 (콜로안 섹파이완 공원)', note: '5살 아이 취향 직격 · 아침 일찍 방문 추천', done: false },
     { id: 'm12', day: 'sat', order: 20, cat: 'food', time: '점심', title: '안토니오 레스토랑 (타이파 빌리지)', note: '타이파 쿤하거리 정통 포르투갈식 미슐랭 추천 맛집', done: false },
     { id: 'm13', day: 'sat', order: 30, cat: 'spot', time: '15:00~17:30', title: '마카오 과학관', note: '목요일 휴관이라 토요일 배치 · 아이 체험 전시 풍부', done: false },
     { id: 'm14', day: 'sat', order: 40, cat: 'food', time: '저녁', title: '희성 (철판구이)', note: '저녁 식사 후보 · 예약 여부 사전 체크', done: false },
-    { id: 'm15', day: 'sat', order: 50, cat: 'show', time: '저녁', title: '야경 버스 투어', note: '마카오 반도~코타이 화려한 야경 2층 오픈탑 투어', done: false },
 
     // 일요일 (3/7)
     { id: 'm16', day: 'sun', order: 10, cat: 'stay', time: '09:30~10:30', title: '소피텔 체크아웃 & 짐 보관', note: '아코르 레이트 체크아웃(최대 14시) 가능 여부 확인', done: false },
     { id: 'm17', day: 'sun', order: 20, cat: 'spot', time: '10:30~12:00', title: '성 라자루스 지구 산책', note: '유럽풍 파스텔 골목 산책 및 카페 타임', done: false },
     { id: 'm18', day: 'sun', order: 30, cat: 'food', time: '점심', title: 'Albergue 1601 (포르투갈 레스토랑)', note: '성 라자루스 지구 바로 안쪽 노란 저택 포르투갈 맛집', done: false },
     { id: 'm19', day: 'sun', order: 40, cat: 'spot', time: '13:30~15:00', title: '마카오 그랑프리 박물관', note: '일요일 10:00~18:00 운영 · 세나도 기념품 쇼핑 후 이동', done: false },
-    { id: 'm20', day: 'sun', order: 50, cat: 'stay', time: '15:20~18:10', title: '짐 픽업 → 공항 이동 · 18:10 귀국편', note: '인천국제공항 22:45 도착 (에어마카오 NX826)', done: false }
+    { id: 'm20', day: 'sun', order: 60, cat: 'stay', time: '15:20~18:10', title: '짐 픽업 → 공항 이동 · 18:10 귀국편', note: '인천국제공항 22:45 도착 (에어마카오 NX826)', done: false }
   ];
 
   const ITEM_PREFIX = 'macao_plan_item_';
