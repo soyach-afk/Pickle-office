@@ -136,10 +136,49 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
     .hero-label {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.75);
-      margin-bottom: 4px;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+      transition: background 160ms ease-out;
+    }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9AA0A8;
+      flex-shrink: 0;
+    }
+    .sync-pill.synced .sync-dot { background: #4ADE80; }
+    .sync-pill.syncing .sync-dot {
+      background: #FBBF24;
+      animation: syncPulse 900ms ease-in-out infinite alternate;
+    }
+    .sync-pill.offline .sync-dot { background: #F97066; }
+    .sync-pill.offline { background: rgba(249, 112, 102, 0.22); }
+    @keyframes syncPulse {
+      from { opacity: 1; }
+      to { opacity: 0.35; }
     }
     .hero-figure-row {
       display: flex;
@@ -442,7 +481,10 @@
             </button>
           </div>
         </div>
-        <div class="hero-label" id="heroTitle">남은 용량</div>
+        <div class="hero-meta">
+          <div class="hero-label" id="heroTitle">남은 용량</div>
+          <span class="sync-pill syncing" id="syncStatus" role="status" aria-live="polite" title="미니앱과 실시간 연동 상태"><span class="sync-dot" aria-hidden="true"></span><span id="syncStatusText">연결 중...</span></span>
+        </div>
         <div class="hero-figure-row">
           <div class="hero-figure"><span id="remainVal">40</span><span class="hero-unit">mg</span></div>
           <div class="hero-clicks"><div id="remainClicks">240클릭 남음</div><div id="remainPct" style="font-size:12px; opacity:.75; margin-top:2px;">100%</div></div>
@@ -536,8 +578,12 @@
 
   <script>
     (function () {
-      const META_KEY = 'mj40_standalone_meta_v1';
-      const LOG_PREFIX = 'mj40_standalone_log_';
+      const META_KEY = 'mj40_meta_v1';
+      const LOG_PREFIX = 'mj40_log_';
+      const LEGACY_META_KEY = 'mj40_standalone_meta_v1';
+      const LEGACY_LOG_PREFIX = 'mj40_standalone_log_';
+      const FIREBASE_URL = 'https://pickle-office-chat-default-rtdb.asia-southeast1.firebasedatabase.app/shared_notes/mounjaro_40mg_log.json';
+      const POLL_MS = 15000;
       const CLICKS_PER_10MG = 60;
       const TRASH_SVG = '<svg class="glyph" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
 
@@ -562,6 +608,36 @@
         return Number.isInteger(r) ? String(r) : String(r);
       }
 
+      function migrateLegacyKeys() {
+        try {
+          const hadNewMeta = !!localStorage.getItem(META_KEY);
+          if (!hadNewMeta && localStorage.getItem(LEGACY_META_KEY)) {
+            localStorage.setItem(META_KEY, localStorage.getItem(LEGACY_META_KEY));
+          }
+          localStorage.removeItem(LEGACY_META_KEY);
+          const currentMeta = loadMeta();
+          const penIds = new Set((currentMeta.pens || []).map(p => p.id));
+          const legacyKeys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(LEGACY_LOG_PREFIX)) legacyKeys.push(k);
+          }
+          legacyKeys.forEach(k => {
+            const raw = localStorage.getItem(k);
+            let ok = !hadNewMeta;
+            try {
+              const item = JSON.parse(raw);
+              if (item && penIds.has(item.penId)) ok = true;
+            } catch (e) {}
+            if (ok) {
+              const newKey = LOG_PREFIX + k.slice(LEGACY_LOG_PREFIX.length);
+              if (!localStorage.getItem(newKey)) localStorage.setItem(newKey, raw);
+            }
+            localStorage.removeItem(k);
+          });
+        } catch (e) {}
+      }
+
       function loadMeta() {
         try {
           const raw = localStorage.getItem(META_KEY);
@@ -580,6 +656,85 @@
 
       function saveMeta(meta) {
         localStorage.setItem(META_KEY, JSON.stringify(meta));
+      }
+
+      function collectAllLogs() {
+        const out = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(LOG_PREFIX)) {
+            try {
+              const item = JSON.parse(localStorage.getItem(k));
+              if (item && item.penId) out[k] = item;
+            } catch (e) {}
+          }
+        }
+        return out;
+      }
+
+      function buildSnapshot() {
+        return {
+          activeId: meta.activeId,
+          pens: meta.pens.map(p => ({ id: p.id, name: p.name, total: p.total })),
+          logs: collectAllLogs()
+        };
+      }
+
+      function canonicalData(snap) {
+        if (!snap || !Array.isArray(snap.pens)) return '';
+        const logs = (snap.logs && typeof snap.logs === 'object') ? snap.logs : {};
+        const sortedLogs = {};
+        Object.keys(logs).sort().forEach(k => {
+          const it = logs[k] || {};
+          sortedLogs[k] = {
+            penId: it.penId,
+            dose: it.dose,
+            clicks: it.clicks,
+            date: it.date,
+            note: it.note || '',
+            ts: it.ts
+          };
+        });
+        return JSON.stringify({
+          pens: snap.pens.map(p => ({ id: p.id, name: p.name, total: p.total })),
+          logs: sortedLogs
+        });
+      }
+
+      function applyRemoteSnapshot(data) {
+        if (!data || !Array.isArray(data.pens)) return false;
+        const validPens = data.pens.filter(p => p && p.id != null);
+        if (validPens.length === 0) return false;
+        const currentMeta = loadMeta();
+        const hasLocalActive = validPens.some(p => p.id === currentMeta.activeId);
+        const hasServerActive = data.activeId && validPens.some(p => p.id === data.activeId);
+        const keepActive = hasLocalActive ? currentMeta.activeId : (hasServerActive ? data.activeId : validPens[0].id);
+        const nextMeta = {
+          activeId: keepActive,
+          pens: validPens.map(p => ({
+            id: p.id,
+            name: p.name != null ? String(p.name) : String(p.id),
+            total: Number(p.total) > 0 ? Number(p.total) : 40
+          }))
+        };
+        localStorage.setItem(META_KEY, JSON.stringify(nextMeta));
+
+        const remoteLogs = (data.logs && typeof data.logs === 'object') ? data.logs : {};
+        const existingKeys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(LOG_PREFIX)) existingKeys.push(k);
+        }
+        existingKeys.forEach(k => {
+          if (!Object.prototype.hasOwnProperty.call(remoteLogs, k)) localStorage.removeItem(k);
+        });
+        Object.keys(remoteLogs).forEach(k => {
+          if (k.startsWith(LOG_PREFIX) && remoteLogs[k] && typeof remoteLogs[k] === 'object') {
+            localStorage.setItem(k, JSON.stringify(remoteLogs[k]));
+          }
+        });
+        meta = loadMeta();
+        return true;
       }
 
       function loadLogsForPen(penId) {
@@ -602,9 +757,13 @@
         return items;
       }
 
+      migrateLegacyKeys();
       let meta = loadMeta();
       let confirmDeleteKey = null;
       let confirmDeletePen = false;
+      let pushBusy = false;
+      let pushAgain = false;
+      let pullBusy = false;
 
       const penTabsEl = document.getElementById('penTabs');
       const heroTitleEl = document.getElementById('heroTitle');
@@ -632,8 +791,75 @@
       const penTotalInputEl = document.getElementById('penTotalInput');
       const savePenBtnEl = document.getElementById('savePenBtn');
       const deletePenBtnEl = document.getElementById('deletePenBtn');
+      const syncStatusEl = document.getElementById('syncStatus');
+      const syncStatusTextEl = document.getElementById('syncStatusText');
 
       dateInputEl.value = todayStr();
+
+      function setSyncStatus(state, text) {
+        if (!syncStatusEl || !syncStatusTextEl) return;
+        syncStatusEl.className = 'sync-pill ' + state;
+        syncStatusTextEl.textContent = text;
+      }
+
+      function pushToServer() {
+        if (pushBusy) {
+          pushAgain = true;
+          setSyncStatus('syncing', '동기화 중...');
+          return;
+        }
+        pushBusy = true;
+        pushAgain = false;
+        setSyncStatus('syncing', '동기화 중...');
+        const payload = buildSnapshot();
+        fetch(FIREBASE_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify(payload)
+        }).then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().catch(() => null);
+        }).then(() => {
+          if (!pushAgain) setSyncStatus('synced', '연동됨');
+        }).catch(() => {
+          if (!pushAgain) setSyncStatus('offline', '오프라인');
+        }).finally(() => {
+          pushBusy = false;
+          if (pushAgain) {
+            pushAgain = false;
+            pushToServer();
+          }
+        });
+      }
+
+      function pullFromServer() {
+        if (pullBusy || pushBusy) return;
+        pullBusy = true;
+        fetch(FIREBASE_URL, { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(data => {
+            if (pushBusy) return;
+            if (data == null) {
+              setSyncStatus('synced', '연동됨');
+              return;
+            }
+            if (canonicalData(data) !== canonicalData(buildSnapshot())) {
+              if (applyRemoteSnapshot(data)) {
+                confirmDeleteKey = null;
+                render(true);
+              }
+            }
+            setSyncStatus('synced', '연동됨');
+          })
+          .catch(() => {
+            if (!pushBusy) setSyncStatus('offline', '오프라인');
+          })
+          .finally(() => { pullBusy = false; });
+      }
 
       function getActivePen() {
         let p = meta.pens.find(x => x.id === meta.activeId);
@@ -652,7 +878,7 @@
         });
       }
 
-      function render() {
+      function render(preserveInputs) {
         const pen = getActivePen();
         const logs = loadLogsForPen(pen.id);
 
@@ -668,6 +894,7 @@
             confirmDeletePen = false;
             saveMeta(meta);
             render();
+            pushToServer();
           });
           penTabsEl.appendChild(b);
         });
@@ -689,8 +916,11 @@
         lastDateTextEl.textContent = logs.length > 0 ? ('최근 ' + logs[0].date) : '기록 없음';
         logCountSubEl.textContent = logs.length + '건';
 
-        penNameInputEl.value = pen.name;
-        penTotalInputEl.value = fmtNum(total);
+        const keepInputs = !!(preserveInputs && settingsPanelEl.classList.contains('open'));
+        if (!keepInputs) {
+          penNameInputEl.value = pen.name;
+          penTotalInputEl.value = fmtNum(total);
+        }
         deletePenBtnEl.style.display = meta.pens.length > 1 ? 'inline-block' : 'none';
         deletePenBtnEl.textContent = confirmDeletePen ? '정말 삭제' : '이 펜 삭제';
 
@@ -769,6 +999,7 @@
               localStorage.removeItem(it.key);
               confirmDeleteKey = null;
               render();
+              pushToServer();
             } else {
               confirmDeleteKey = it.key;
               render();
@@ -840,6 +1071,7 @@
         noteInputEl.value = '';
         confirmDeleteKey = null;
         render();
+        pushToServer();
       });
 
       newPenBtnEl.addEventListener('click', () => {
@@ -851,6 +1083,7 @@
         confirmDeletePen = false;
         saveMeta(meta);
         render();
+        pushToServer();
       });
 
       toggleSettingsBtnEl.addEventListener('click', () => {
@@ -868,6 +1101,7 @@
         saveMeta(meta);
         settingsPanelEl.classList.remove('open');
         render();
+        pushToServer();
       });
 
       deletePenBtnEl.addEventListener('click', () => {
@@ -886,9 +1120,18 @@
         settingsPanelEl.classList.remove('open');
         saveMeta(meta);
         render();
+        pushToServer();
       });
 
       render();
+      pullFromServer();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') pullFromServer();
+      });
+      setInterval(() => {
+        if (document.visibilityState === 'visible') pullFromServer();
+      }, POLL_MS);
     })();
   </script>
 </body>
