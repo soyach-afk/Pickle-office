@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#142822">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>마운자로 40mg 기록</title>
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --red: #D92D20;
+      --amber: #D97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --red: #F97066;
+        --amber: #FBBF24;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .wrap {
+        grid-template-columns: 356px 1fr;
+        align-items: start;
+      }
+    }
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0F2027 0%, #1B3B36 55%, #142822 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pen-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .pen-tabs::-webkit-scrollbar { display: none; }
+    .pen-chip {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.88);
+      transition: transform 120ms ease-out;
+    }
+    .pen-chip.active {
+      background: #FFFFFF;
+      color: #111214;
+    }
+    .pen-chip:active { transform: scale(0.97); }
+    .icon-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      transition: transform 120ms ease-out;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .glyph {
+      width: 18px;
+      height: 18px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hero-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 4px;
+    }
+    .hero-figure-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hero-figure {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .hero-unit {
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      margin-left: 4px;
+    }
+    .hero-clicks {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: right;
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #FFFFFF;
+      transition: width 200ms ease-out;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-k {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 3px;
+    }
+    .stat-v {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--quiet);
+    }
+    .field-group { margin-bottom: 12px; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      margin-bottom: 6px;
+    }
+    .dose-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 10px;
+      min-height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      transition: transform 120ms ease-out;
+    }
+    .chip-clicks {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.72;
+    }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .chip:active { transform: scale(0.97); }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 13px;
+      min-height: 46px;
+      outline: none;
+    }
+    .input.with-suffix { padding-right: 44px; }
+    .input-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      pointer-events: none;
+    }
+    .input:focus { box-shadow: 0 0 0 2px var(--key); }
+    .input::placeholder { color: var(--faint); }
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 120ms ease-out;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .click-hint {
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .settings-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--fill);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .settings-panel.open { display: flex; }
+    .settings-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-sm {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 8px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease-out;
+    }
+    .btn-sm:active { transform: scale(0.97); }
+    .btn-sm.key {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .log-item {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 54px;
+    }
+    .log-main { min-width: 0; flex: 1; }
+    .log-top {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .log-dose { font-size: 16px; font-weight: 700; }
+    .log-clicks { font-size: 13px; font-weight: 600; color: var(--quiet); }
+    .log-date { font-size: 13px; color: var(--quiet); }
+    .log-note { font-size: 14px; color: var(--text); margin-top: 4px; }
+    .log-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .log-rem {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      text-align: right;
+    }
+    .del-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--quiet);
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .del-btn:active { transform: scale(0.95); }
+    .del-btn.confirm {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+    .empty-msg {
+      padding: 20px 8px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--quiet);
+    }
+    .status-msg {
+      font-size: 13px;
+      color: var(--amber);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="col-left">
+      <section class="card hero" aria-label="남은 용량 요약">
+        <div class="hero-top">
+          <div class="pen-tabs" id="penTabs"></div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="icon-btn" id="newPenBtn" title="새 40mg 추가" aria-label="새 40mg 추가">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="toggleSettingsBtn" title="총 용량 설정" aria-label="총 용량 설정">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hero-label" id="heroTitle">남은 용량</div>
+        <div class="hero-figure-row">
+          <div class="hero-figure"><span id="remainVal">40</span><span class="hero-unit">mg</span></div>
+          <div class="hero-clicks"><div id="remainClicks">240클릭 남음</div><div id="remainPct" style="font-size:12px; opacity:.75; margin-top:2px;">100%</div></div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barFill" style="width:100%"></div></div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-k">총 용량</div>
+            <div class="stat-v" id="statTotal">40 mg</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">사용량</div>
+            <div class="stat-v" id="statUsed">0 mg</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">투약 횟수</div>
+            <div class="stat-v" id="statCount">0회</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="소모량 및 클릭 입력">
+        <h2 class="card-title">
+          <span>소모량 입력</span>
+          <span class="card-sub" id="lastDateText">기록 없음</span>
+        </h2>
+
+        <div class="field-group">
+          <span class="field-label">용량 · 클릭 수 (40mg = 10mg×4회, 1회 60클릭 기준)</span>
+          <div class="dose-chips" id="doseChips">
+            <button type="button" class="chip" data-dose="2.5"><span>2.5 mg</span><span class="chip-clicks">15클릭</span></button>
+            <button type="button" class="chip active" data-dose="5"><span>5 mg</span><span class="chip-clicks">30클릭</span></button>
+            <button type="button" class="chip" data-dose="7.5"><span>7.5 mg</span><span class="chip-clicks">45클릭</span></button>
+            <button type="button" class="chip" data-dose="10"><span>10 mg</span><span class="chip-clicks">60클릭</span></button>
+          </div>
+          <div class="row-2">
+            <div class="input-wrap">
+              <input type="number" step="0.1" min="0.1" class="input with-suffix" id="doseInput" value="5" placeholder="용량" aria-label="사용 용량 mg">
+              <span class="input-suffix">mg</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" step="1" min="1" class="input with-suffix" id="clicksInput" value="30" placeholder="클릭" aria-label="클릭 수">
+              <span class="input-suffix">클릭</span>
+            </div>
+          </div>
+          <div class="click-hint">용량이나 클릭 중 하나만 넣으면 나머지가 자동 계산돼요. (1클릭 ≈ 0.167mg, 소분 클릭 계산은 참고용)</div>
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="dateInput">날짜</label>
+            <input type="date" class="input" id="dateInput" aria-label="투약 날짜">
+          </div>
+          <div>
+            <label class="field-label" for="noteInput">메모 (선택)</label>
+            <input type="text" class="input" id="noteInput" placeholder="예: 왼배">
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="addBtn">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>기록하기</span>
+        </button>
+        <div class="status-msg" id="statusMsg"></div>
+
+        <div class="settings-panel" id="settingsPanel">
+          <div class="field-label" style="margin:0;">현재 펜 총 용량 / 이름 수정</div>
+          <div class="settings-row">
+            <input type="text" class="input" id="penNameInput" placeholder="이름 (예: 펜 #1)" style="min-height:40px; padding:8px 10px;">
+            <input type="number" step="0.5" min="1" class="input" id="penTotalInput" placeholder="40" style="width:92px; min-height:40px; padding:8px 10px;">
+            <button type="button" class="btn-sm key" id="savePenBtn">저장</button>
+          </div>
+          <div class="settings-row" style="justify-content:space-between;">
+            <span style="font-size:12px; color:var(--quiet);">이미 일부 사용 후 시작할 때 총 용량을 줄여 맞출 수 있어요.</span>
+            <button type="button" class="btn-sm" id="deletePenBtn" style="color:var(--red);">이 펜 삭제</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card" aria-label="소모 기록 메모장">
+        <h2 class="card-title">
+          <span>소모 기록</span>
+          <span class="card-sub" id="logCountSub">0건</span>
+        </h2>
+        <div class="log-list" id="logList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const META_KEY = 'mj40_standalone_meta_v1';
+      const LOG_PREFIX = 'mj40_standalone_log_';
+      const CLICKS_PER_10MG = 60;
+      const TRASH_SVG = '<svg class="glyph" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+
+      function mgToClicks(mg) {
+        return Math.round((mg / 10) * CLICKS_PER_10MG);
+      }
+
+      function clicksToMg(clicks) {
+        return Math.round((clicks * 10 / CLICKS_PER_10MG) * 100) / 100;
+      }
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function fmtNum(n) {
+        const r = Math.round(n * 100) / 100;
+        return Number.isInteger(r) ? String(r) : String(r);
+      }
+
+      function loadMeta() {
+        try {
+          const raw = localStorage.getItem(META_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.pens) && parsed.pens.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return {
+          activeId: 'pen1',
+          pens: [{ id: 'pen1', name: '펜 #1', total: 40 }]
+        };
+      }
+
+      function saveMeta(meta) {
+        localStorage.setItem(META_KEY, JSON.stringify(meta));
+      }
+
+      function loadLogsForPen(penId) {
+        const items = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(LOG_PREFIX)) {
+            try {
+              const item = JSON.parse(localStorage.getItem(k));
+              if (item && item.penId === penId) {
+                items.push({ key: k, ...item });
+              }
+            } catch (e) {}
+          }
+        }
+        items.sort((a, b) => {
+          if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+          return (b.ts || 0) - (a.ts || 0);
+        });
+        return items;
+      }
+
+      let meta = loadMeta();
+      let confirmDeleteKey = null;
+      let confirmDeletePen = false;
+
+      const penTabsEl = document.getElementById('penTabs');
+      const heroTitleEl = document.getElementById('heroTitle');
+      const remainValEl = document.getElementById('remainVal');
+      const remainClicksEl = document.getElementById('remainClicks');
+      const remainPctEl = document.getElementById('remainPct');
+      const barFillEl = document.getElementById('barFill');
+      const statTotalEl = document.getElementById('statTotal');
+      const statUsedEl = document.getElementById('statUsed');
+      const statCountEl = document.getElementById('statCount');
+      const lastDateTextEl = document.getElementById('lastDateText');
+      const doseChipsEl = document.getElementById('doseChips');
+      const doseInputEl = document.getElementById('doseInput');
+      const clicksInputEl = document.getElementById('clicksInput');
+      const dateInputEl = document.getElementById('dateInput');
+      const noteInputEl = document.getElementById('noteInput');
+      const addBtnEl = document.getElementById('addBtn');
+      const statusMsgEl = document.getElementById('statusMsg');
+      const logListEl = document.getElementById('logList');
+      const logCountSubEl = document.getElementById('logCountSub');
+      const newPenBtnEl = document.getElementById('newPenBtn');
+      const toggleSettingsBtnEl = document.getElementById('toggleSettingsBtn');
+      const settingsPanelEl = document.getElementById('settingsPanel');
+      const penNameInputEl = document.getElementById('penNameInput');
+      const penTotalInputEl = document.getElementById('penTotalInput');
+      const savePenBtnEl = document.getElementById('savePenBtn');
+      const deletePenBtnEl = document.getElementById('deletePenBtn');
+
+      dateInputEl.value = todayStr();
+
+      function getActivePen() {
+        let p = meta.pens.find(x => x.id === meta.activeId);
+        if (!p) {
+          p = meta.pens[0];
+          meta.activeId = p.id;
+        }
+        return p;
+      }
+
+      function syncChips(val) {
+        const num = parseFloat(val);
+        doseChipsEl.querySelectorAll('.chip').forEach(btn => {
+          const d = parseFloat(btn.getAttribute('data-dose'));
+          btn.classList.toggle('active', !isNaN(num) && Math.abs(num - d) < 0.01);
+        });
+      }
+
+      function render() {
+        const pen = getActivePen();
+        const logs = loadLogsForPen(pen.id);
+
+        penTabsEl.innerHTML = '';
+        meta.pens.forEach(p => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pen-chip' + (p.id === pen.id ? ' active' : '');
+          b.textContent = p.name;
+          b.addEventListener('click', () => {
+            meta.activeId = p.id;
+            confirmDeleteKey = null;
+            confirmDeletePen = false;
+            saveMeta(meta);
+            render();
+          });
+          penTabsEl.appendChild(b);
+        });
+
+        const total = Number(pen.total) || 40;
+        const used = logs.reduce((acc, it) => acc + (Number(it.dose) || 0), 0);
+        const remain = Math.max(0, total - used);
+        const remainClicks = mgToClicks(remain);
+        const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((remain / total) * 100))) : 0;
+
+        heroTitleEl.textContent = pen.name + ' · 남은 용량';
+        remainValEl.textContent = fmtNum(remain);
+        remainClicksEl.textContent = remainClicks + '클릭 남음';
+        remainPctEl.textContent = pct + '%';
+        barFillEl.style.width = pct + '%';
+        statTotalEl.textContent = fmtNum(total) + ' mg';
+        statUsedEl.textContent = fmtNum(used) + ' mg';
+        statCountEl.textContent = logs.length + '회';
+        lastDateTextEl.textContent = logs.length > 0 ? ('최근 ' + logs[0].date) : '기록 없음';
+        logCountSubEl.textContent = logs.length + '건';
+
+        penNameInputEl.value = pen.name;
+        penTotalInputEl.value = fmtNum(total);
+        deletePenBtnEl.style.display = meta.pens.length > 1 ? 'inline-block' : 'none';
+        deletePenBtnEl.textContent = confirmDeletePen ? '정말 삭제' : '이 펜 삭제';
+
+        const asc = [...logs].reverse();
+        let running = total;
+        const remMap = {};
+        asc.forEach(it => {
+          running = Math.max(0, running - (Number(it.dose) || 0));
+          remMap[it.key] = running;
+        });
+
+        logListEl.innerHTML = '';
+        if (logs.length === 0) {
+          const emp = document.createElement('div');
+          emp.className = 'empty-msg';
+          emp.textContent = '아직 입력한 소모 기록이 없어요. 왼쪽에서 첫 투약을 기록해 보세요.';
+          logListEl.appendChild(emp);
+          return;
+        }
+
+        logs.forEach(it => {
+          const row = document.createElement('div');
+          row.className = 'log-item';
+
+          const main = document.createElement('div');
+          main.className = 'log-main';
+
+          const top = document.createElement('div');
+          top.className = 'log-top';
+
+          const doseVal = Number(it.dose) || 0;
+          const clicksVal = it.clicks != null ? Number(it.clicks) : mgToClicks(doseVal);
+
+          const doseEl = document.createElement('span');
+          doseEl.className = 'log-dose';
+          doseEl.textContent = '-' + fmtNum(doseVal) + ' mg';
+
+          const clicksEl = document.createElement('span');
+          clicksEl.className = 'log-clicks';
+          clicksEl.textContent = '(' + clicksVal + '클릭)';
+
+          const dateEl = document.createElement('span');
+          dateEl.className = 'log-date';
+          dateEl.textContent = it.date;
+
+          top.appendChild(doseEl);
+          top.appendChild(clicksEl);
+          top.appendChild(dateEl);
+          main.appendChild(top);
+
+          if (it.note && it.note.trim()) {
+            const noteEl = document.createElement('div');
+            noteEl.className = 'log-note';
+            noteEl.textContent = it.note.trim();
+            main.appendChild(noteEl);
+          }
+
+          const right = document.createElement('div');
+          right.className = 'log-right';
+
+          const remEl = document.createElement('span');
+          remEl.className = 'log-rem';
+          remEl.textContent = '잔여 ' + fmtNum(remMap[it.key]) + 'mg';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'del-btn' + (confirmDeleteKey === it.key ? ' confirm' : '');
+          delBtn.setAttribute('aria-label', '기록 삭제');
+          if (confirmDeleteKey === it.key) {
+            delBtn.textContent = '삭제';
+          } else {
+            delBtn.innerHTML = TRASH_SVG;
+          }
+          delBtn.addEventListener('click', () => {
+            if (confirmDeleteKey === it.key) {
+              localStorage.removeItem(it.key);
+              confirmDeleteKey = null;
+              render();
+            } else {
+              confirmDeleteKey = it.key;
+              render();
+            }
+          });
+
+          right.appendChild(remEl);
+          right.appendChild(delBtn);
+
+          row.appendChild(main);
+          row.appendChild(right);
+          logListEl.appendChild(row);
+        });
+      }
+
+      doseChipsEl.addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        const d = parseFloat(btn.getAttribute('data-dose'));
+        doseInputEl.value = d;
+        clicksInputEl.value = mgToClicks(d);
+        syncChips(d);
+      });
+
+      doseInputEl.addEventListener('input', () => {
+        const d = parseFloat(doseInputEl.value);
+        if (!isNaN(d) && d > 0) {
+          clicksInputEl.value = mgToClicks(d);
+        } else {
+          clicksInputEl.value = '';
+        }
+        syncChips(d);
+      });
+
+      clicksInputEl.addEventListener('input', () => {
+        const c = parseFloat(clicksInputEl.value);
+        if (!isNaN(c) && c > 0) {
+          const mg = clicksToMg(c);
+          doseInputEl.value = mg;
+          syncChips(mg);
+        } else {
+          doseInputEl.value = '';
+          syncChips(NaN);
+        }
+      });
+
+      addBtnEl.addEventListener('click', () => {
+        statusMsgEl.textContent = '';
+        const dose = parseFloat(doseInputEl.value);
+        const clicks = parseInt(clicksInputEl.value, 10);
+        if (isNaN(dose) || dose <= 0) {
+          statusMsgEl.textContent = '사용 용량이나 클릭 수를 입력해 주세요.';
+          doseInputEl.focus();
+          return;
+        }
+        const date = dateInputEl.value || todayStr();
+        const note = noteInputEl.value || '';
+        const pen = getActivePen();
+        const key = LOG_PREFIX + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const entry = {
+          penId: pen.id,
+          dose: Math.round(dose * 100) / 100,
+          clicks: !isNaN(clicks) && clicks > 0 ? clicks : mgToClicks(dose),
+          date: date,
+          note: note.trim(),
+          ts: Date.now()
+        };
+        localStorage.setItem(key, JSON.stringify(entry));
+        noteInputEl.value = '';
+        confirmDeleteKey = null;
+        render();
+      });
+
+      newPenBtnEl.addEventListener('click', () => {
+        const nextIdx = meta.pens.length + 1;
+        const newId = 'pen_' + Date.now();
+        meta.pens.push({ id: newId, name: '펜 #' + nextIdx, total: 40 });
+        meta.activeId = newId;
+        confirmDeleteKey = null;
+        confirmDeletePen = false;
+        saveMeta(meta);
+        render();
+      });
+
+      toggleSettingsBtnEl.addEventListener('click', () => {
+        settingsPanelEl.classList.toggle('open');
+        confirmDeletePen = false;
+        render();
+      });
+
+      savePenBtnEl.addEventListener('click', () => {
+        const pen = getActivePen();
+        const name = penNameInputEl.value.trim();
+        const total = parseFloat(penTotalInputEl.value);
+        if (name) pen.name = name;
+        if (!isNaN(total) && total > 0) pen.total = Math.round(total * 100) / 100;
+        saveMeta(meta);
+        settingsPanelEl.classList.remove('open');
+        render();
+      });
+
+      deletePenBtnEl.addEventListener('click', () => {
+        if (meta.pens.length <= 1) return;
+        if (!confirmDeletePen) {
+          confirmDeletePen = true;
+          render();
+          return;
+        }
+        const pen = getActivePen();
+        const logs = loadLogsForPen(pen.id);
+        logs.forEach(it => localStorage.removeItem(it.key));
+        meta.pens = meta.pens.filter(p => p.id !== pen.id);
+        meta.activeId = meta.pens[0].id;
+        confirmDeletePen = false;
+        settingsPanelEl.classList.remove('open');
+        saveMeta(meta);
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
