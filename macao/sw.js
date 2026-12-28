@@ -2,7 +2,7 @@
    화면(문서)은 네트워크 우선, 나머지 자원은 stale-while-revalidate 로
    업데이트를 반영하면서도 비행기·지하철처럼 네트워크가 없을 때 열리도록 합니다.
    Firebase(실시간 동기화) 요청은 절대 캐시하지 않고 네트워크로 그대로 보냅니다. */
-const CACHE = 'macao-trip-board-v3';
+const CACHE = 'macao-trip-board-v4';
 const ASSETS = [
   './',
   './index.html',
